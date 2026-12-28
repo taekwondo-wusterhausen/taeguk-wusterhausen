@@ -5,8 +5,16 @@ TYPST_SRC := "/src/typst"
 info:
     just --list
 
+# Set up the project: tools via Homebrew (no upgrades of installed ones), packages like in CI
+install:
+    HOMEBREW_NO_INSTALL_UPGRADE=1 brew install node oven-sh/bun/bun typst librsvg imagemagick uv
+    bun install --frozen-lockfile
+
+# Dev server, reloads the page on changes
 start:
     bun run start
+
+alias dev := start
 
 stapler-section SRC DEST:
     @mkdir -p src/typst/include/exam-catalog/
