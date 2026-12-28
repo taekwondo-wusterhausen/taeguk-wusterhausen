@@ -16,6 +16,10 @@ start:
 
 alias dev := start
 
+# Export src/assets/logos/*.svg as PNGs (Chromium draws SVG edges jagged)
+logos:
+    for f in src/assets/logos/*.svg; do rsvg-convert --width 960 "$f" --output "${f%.svg}.png" || exit 1; done
+
 stapler-section SRC DEST:
     @mkdir -p src/typst/include/exam-catalog/
     nunjucks \
