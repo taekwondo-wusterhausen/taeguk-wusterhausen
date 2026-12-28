@@ -1,4 +1,4 @@
-export PATH := "./node_modules/.bin:" + env_var('PATH')
+export PATH := "./node_modules/.bin:" + env('PATH')
 
 TYPST_SRC := "/src/typst"
 
