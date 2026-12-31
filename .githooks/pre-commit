@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Lint and check formatting of the staged files. Fix with: bun run format
+# ponytail: reads the working tree, so partially staged files are checked as a whole
+set -euo pipefail
+export PATH="./node_modules/.bin:$PATH"
+
+git diff --cached --name-only --diff-filter=ACMR -z -- src '*.config.*js' |
+    xargs -0 sh -c '[ $# -eq 0 ] || prettier --check --ignore-unknown "$@"' _
+biome lint --staged --no-errors-on-unmatched

@@ -18,34 +18,32 @@ const sections = _sections.filter(({ only = 'web' }) => only === 'web')
 ---
 
 <>
-    {
-        title && (
-            <AccordionItem
-                title={title}
-                isFirst={isFirst}
-                isLast={isLast}
-                parentTitles={parentTitles}
-            >
-                {contents.map((content) => (
-                    <Content content={content} />
-                ))}
-                {sections.length > 0 && (
-                    <div
-                        data-accordion="collapse"
-                        data-active-classes="bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-white"
-                        data-inactive-classes="text-gray-500 dark:text-gray-400"
-                    >
-                        {sections.map((section, index) => (
-                            <Astro.self
-                                {...section}
-                                isFirst={index === 0}
-                                isLast={index === sections.length - 1}
-                                parentTitles={[...parentTitles, title]}
-                            />
-                        ))}
-                    </div>
-                )}
-            </AccordionItem>
-        )
-    }
+    {title && (
+        <AccordionItem
+            title={title}
+            isFirst={isFirst}
+            isLast={isLast}
+            parentTitles={parentTitles}
+        >
+            {contents.map((content) => (
+                <Content content={content} />
+            ))}
+            {sections.length > 0 && (
+                <div
+                    data-accordion="collapse"
+                    data-active-classes="bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-white"
+                    data-inactive-classes="text-gray-500 dark:text-gray-400"
+                >
+                    {sections.map((section, index) => (
+                        <Astro.self
+                            {...section}
+                            isFirst={index === 0}
+                            isLast={index === sections.length - 1}
+                            parentTitles={[...parentTitles, title]}
+                        />
+                    ))}
+                </div>
+            )}
+        </AccordionItem>
+    )}
 </>

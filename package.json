@@ -13,13 +13,19 @@
         "url": "https://github.com/taekwondo-wusterhausen/taeguk-wusterhausen/issues"
     },
     "homepage": "https://taekwondo-wusterhausen.de",
+    "packageManager": "bun@1.5.0",
+    "engines": {
+        "node": "^26.15.1"
+    },
     "scripts": {
         "dev": "astro dev",
         "start": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
         "astro": "astro",
-        "format": "prettier --write *.config.*js src/"
+        "format": "prettier --write *.config.*js src/",
+        "format:check": "prettier --check *.config.*js src/",
+        "lint": "biome lint"
     },
     "dependencies": {
         "@astrojs/mdx": "^8.1.6",
@@ -39,6 +45,7 @@
         "tailwindcss": "^3.2.7"
     },
     "devDependencies": {
+        "@biomejs/biome": "2.6.12",
         "@rollup/plugin-yaml": "^4.0.1",
         "@rse/nunjucks-cli": "^1.5.1",
         "@types/mousetrap": "^1.6.11",
@@ -46,7 +53,7 @@
         "@types/react": "^18.3.31",
         "@types/react-dom": "^18.3.7",
         "nunjucks": "^3.2.4",
-        "prettier": "^3.10.1",
-        "prettier-plugin-astro": "^1.1.2"
+        "prettier": "3.10.3",
+        "prettier-plugin-astro": "1.1.2"
     }
 }

@@ -15,9 +15,9 @@ Technik, Kraft, Schnelligkeit, Atmung, Koordination, Konzentrationsfähigkeit, M
 
 Als Bruchtestmaterial werden gemäß Prüfungsordnung Holzbretter aus Fichtenholz verwendet. Die Bretter haben eine Abmessung von ca. 30 x 30 cm und eine Dicke von
 
--   1,0 cm bei Kindern (7 - 13 Jahre)
--   2,0 cm der Jugend und den Damen und
--   3,0 cm bei den Herren.
+- 1,0 cm bei Kindern (7 - 13 Jahre)
+- 2,0 cm der Jugend und den Damen und
+- 3,0 cm bei den Herren.
 
 Für Spezialbruchteste bei Dan-Prüfungen ab 4. Dan und Demonstrationen werden aber auch andere Materialien verwendet: Dachpfannen, Backsteine, Kieselsteine, Eisblöcke, Melonen, etc. Der Fantasie sind dabei kaum Grenzen gesetzt.
 

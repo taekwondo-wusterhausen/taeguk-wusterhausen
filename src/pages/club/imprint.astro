@@ -11,9 +11,7 @@ import Taeguk from '@components/Taeguk.astro'
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="grid gap-4">
                 <Card heading="Kontakt">
-                    <p
-                        class="font-normal text-gray-700 dark:text-gray-400 mb-4"
-                    >
+                    <p class="font-normal text-gray-700 dark:text-gray-400 mb-4">
                         TKD-Verein <Taeguk />
                         <br />
                         c/o Marko Neuendorf
@@ -23,16 +21,16 @@ import Taeguk from '@components/Taeguk.astro'
                         16868 Bantikow
                     </p>
                     <p class="font-normal text-gray-700 dark:text-gray-400">
-                        Phone: <a
+                        Phone:{' '}
+                        <a
                             href="tel:+493397913739"
                             class="text-blue-500 dark:text-blue-400 hover:underline"
                         >
                             033979 / 13739
                         </a>
                         <br />
-                        E-Mail: <EmailLink
-                            email="info(ät)taekwondo-wusterhausen.de"
-                        />
+                        E-Mail:{' '}
+                        <EmailLink email="info(ät)taekwondo-wusterhausen.de" />
                     </p>
                 </Card>
                 <Card heading="Gerichtsstand">
@@ -65,7 +63,8 @@ import Taeguk from '@components/Taeguk.astro'
                         <br />
                         E-Mail: <EmailLink email="jim.neuendorf(ät)gmx.de" />
                         <br />
-                        GitHub: <a
+                        GitHub:{' '}
+                        <a
                             href="https://github.com/jneuendorf"
                             class="text-blue-500 dark:text-blue-400 hover:underline"
                         >

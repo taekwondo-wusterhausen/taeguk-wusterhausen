@@ -7,21 +7,15 @@ import Taeguk from '@components/Taeguk.astro'
 const { BASE_URL } = import.meta.env
 ---
 
-<nav
-    class="fixed w-full z-20 top-0 left-0 px-2 bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700 h-[78px]"
->
-    <div
-        class="container flex flex-wrap items-center justify-between mx-auto h-full"
-    >
+<nav class="fixed w-full z-20 top-0 left-0 px-2 bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700 h-[78px]">
+    <div class="container flex flex-wrap items-center justify-between mx-auto h-full">
         <a href={BASE_URL} class="flex items-center h-full">
             <img
                 src={`${BASE_URL}logo.png`}
                 class="h-5/6 mr-3"
                 alt="Taeguk e. V. Logo"
             />
-            <span
-                class="hidden lg:inline self-center text-xl font-semibold whitespace-nowrap dark:text-white scroll-shrink"
-            >
+            <span class="hidden lg:inline self-center text-xl font-semibold whitespace-nowrap dark:text-white scroll-shrink">
                 <Taeguk />
             </span>
         </a>
@@ -40,20 +34,20 @@ const { BASE_URL } = import.meta.env
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 xmlns="http://www.w3.org/2000/svg"
-                ><path
+            >
+                <path
                     fill-rule="evenodd"
                     d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                    clip-rule="evenodd"></path></svg
-            >
+                    clip-rule="evenodd"
+                ></path>
+            </svg>
         </button>
         <!-- End: Hamburger menu -->
         <div
             class="items-center justify-between hidden md:flex w-full md:w-auto"
             id="navbar-multi-level"
         >
-            <ul
-                class="flex flex-col p-4 mt-4 border border-gray-100 bg-gray-50 md:flex-row md:space-x-8 md:mt-0 md:text-sm md:font-medium md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700"
-            >
+            <ul class="flex flex-col p-4 mt-4 border border-gray-100 bg-gray-50 md:flex-row md:space-x-8 md:mt-0 md:text-sm md:font-medium md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
                 <SubMenu label="Taekwondo" routePrefix="taekwondo">
                     <MenuLink label="Allgemein" route="taekwondo" />
                     <MenuLink label="Geschichte" route="taekwondo/history" />

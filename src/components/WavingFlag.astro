@@ -57,14 +57,16 @@ const slices = Array.from({ length: SLICES }, (_, i) => {
                     <g id="wf-b2">
                         <path
                             id="wf-b"
-                            d="M-6-26H6v2H-6zm0 3H6v2H-6zm0 3H6v2H-6z"></path>
+                            d="M-6-26H6v2H-6zm0 3H6v2H-6zm0 3H6v2H-6z"
+                        ></path>
                         <use xlink:href="#wf-b" y="44"></use>
                     </g>
                     <path stroke="#fff" d="M0,17v10"></path>
                     <path fill="#cd2e3a" d="M0-12A12 12 0 0 1 0 12z"></path>
                     <path
                         fill="#0047a0"
-                        d="M0-12A12 12 0 0 0 0 12 6 6 0 0 0 0 0z"></path>
+                        d="M0-12A12 12 0 0 0 0 12 6 6 0 0 0 0 0z"
+                    ></path>
                     <circle cy="-6" fill="#cd2e3a" r="6"></circle>
                 </g>
                 <g transform="rotate(-123.6900675)">
@@ -97,39 +99,35 @@ const slices = Array.from({ length: SLICES }, (_, i) => {
             <stop offset="0.75" stop-color="#000" stop-opacity="0.35"></stop>
             <stop offset="1" stop-color="#000" stop-opacity="0"></stop>
         </linearGradient>
-        {
-            slices.map(({ x }, i) => (
-                <clipPath id={`wf-c${i}`}>
-                    {/* Slight overlap avoids hairline seams between slices. */}
-                    <rect x={x - 0.15} y="0" width={sliceW + 0.3} height="66" />
-                </clipPath>
-            ))
-        }
+        {slices.map(({ x }, i) => (
+            <clipPath id={`wf-c${i}`}>
+                {/* Slight overlap avoids hairline seams between slices. */}
+                <rect x={x - 0.15} y="0" width={sliceW + 0.3} height="66" />
+            </clipPath>
+        ))}
     </defs>
 
     <rect x="4" y="4" width="3" height="62" fill="url(#wf-pole)"></rect>
     <circle cx="5.5" cy="3.5" r="2.8" fill="url(#wf-knob)"></circle>
 
-    {
-        slices.map(({ amplitude, delay, shade }, i) => (
-            <g
-                class="wf-slice"
-                clip-path={`url(#wf-c${i})`}
-                style={`--a:${amplitude};animation-delay:${delay}s`}
-            >
-                <use href="#wf-flag" />
-                <rect
-                    class="wf-fold"
-                    x={FLAG_X - FLAG_W}
-                    y={FLAG_Y}
-                    width={FLAG_W * 2}
-                    height={FLAG_H}
-                    fill="url(#wf-fold)"
-                    opacity={shade}
-                />
-            </g>
-        ))
-    }
+    {slices.map(({ amplitude, delay, shade }, i) => (
+        <g
+            class="wf-slice"
+            clip-path={`url(#wf-c${i})`}
+            style={`--a:${amplitude};animation-delay:${delay}s`}
+        >
+            <use href="#wf-flag" />
+            <rect
+                class="wf-fold"
+                x={FLAG_X - FLAG_W}
+                y={FLAG_Y}
+                width={FLAG_W * 2}
+                height={FLAG_H}
+                fill="url(#wf-fold)"
+                opacity={shade}
+            />
+        </g>
+    ))}
 </svg>
 
 <style

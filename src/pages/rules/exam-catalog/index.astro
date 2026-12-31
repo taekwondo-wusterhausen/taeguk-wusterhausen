@@ -9,13 +9,11 @@ import DownloadLink from '@components/links/DownloadLink.astro'
 import type { NormalizedSection, Section as SectionType } from './types'
 import { normalizedSection, tabId } from './utils'
 
-const sections: NormalizedSection[] = (
-    Object.values(
-        import.meta.glob<SectionType>('./data/*.yml', {
-            eager: true,
-            import: 'default',
-        }),
-    )
+const sections: NormalizedSection[] = Object.values(
+    import.meta.glob<SectionType>('./data/*.yml', {
+        eager: true,
+        import: 'default',
+    }),
 )
     .filter(({ only = 'web' }) => only === 'web')
     .map((section) => normalizedSection(section, []))
@@ -25,11 +23,9 @@ const sections: NormalizedSection[] = (
     <div class="relative">
         <h1>Prüfungskatalog</h1>
         <div class="absolute bottom-0 right-0">
-            {
-                /*
+            {/*
                 Display static buton while React initializes. Will be hidden by the React component.
-                */
-            }
+                */}
             <SearchButton id="staticSearchButton" />
             <Search client:only="react" sections={sections} />
         </div>
@@ -52,100 +48,96 @@ const sections: NormalizedSection[] = (
             data-tabs-toggle="#tabContents"
             role="tablist"
         >
-            {
-                sections.map((section) => (
-                    <li class="mr-2" role="presentation">
-                        <button
-                            class="inline-flex p-4 border-b-2 rounded-t-lg"
-                            id={tabId(section)}
-                            data-tabs-target={`#${section.id}`}
-                            data-popover-target={`popover-${section.id}`}
-                            type="button"
-                            role="tab"
-                            aria-controls={section.id}
-                            aria-selected="false"
+            {sections.map((section) => (
+                <li class="mr-2" role="presentation">
+                    <button
+                        class="inline-flex p-4 border-b-2 rounded-t-lg"
+                        id={tabId(section)}
+                        data-tabs-target={`#${section.id}`}
+                        data-popover-target={`popover-${section.id}`}
+                        type="button"
+                        role="tab"
+                        aria-controls={section.id}
+                        aria-selected="false"
+                    >
+                        <svg
+                            aria-hidden="true"
+                            class="w-3 h-3 mt-1 mr-2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="3"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
                         >
-                            <svg
-                                aria-hidden="true"
-                                class="w-3 h-3 mt-1 mr-2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="3"
-                                viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <clipPath id="cut-off">
-                                    <rect x="12" y="0" width="12" height="24" />
-                                </clipPath>
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="11"
-                                    fill={section.colors?.[0]}
-                                />
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="11"
-                                    fill={section.colors?.[1]}
-                                    clip-path="url(#cut-off)"
-                                />
-                            </svg>
-                            {section.title}
-                        </button>
-                        {/* POPOVER */}
-                        {section.icon && (
-                            <div
-                                data-popover
-                                id={`popover-${section.id}`}
-                                role="tooltip"
-                                class="absolute z-10 invisible inline-block w-20 p-4 text-sm text-gray-500 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-sm opacity-0 dark:text-gray-400 dark:border-gray-600 dark:bg-gray-800"
-                            >
-                                <img
-                                    src={section.icon}
-                                    class="w-12 mx-auto"
-                                    alt={section.title}
-                                />
-                                <div data-popper-arrow />
-                            </div>
-                        )}
-                    </li>
-                ))
-            }
+                            <clipPath id="cut-off">
+                                <rect x="12" y="0" width="12" height="24" />
+                            </clipPath>
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="11"
+                                fill={section.colors?.[0]}
+                            />
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="11"
+                                fill={section.colors?.[1]}
+                                clip-path="url(#cut-off)"
+                            />
+                        </svg>
+                        {section.title}
+                    </button>
+                    {/* POPOVER */}
+                    {section.icon && (
+                        <div
+                            data-popover
+                            id={`popover-${section.id}`}
+                            role="tooltip"
+                            class="absolute z-10 invisible inline-block w-20 p-4 text-sm text-gray-500 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-sm opacity-0 dark:text-gray-400 dark:border-gray-600 dark:bg-gray-800"
+                        >
+                            <img
+                                src={section.icon}
+                                class="w-12 mx-auto"
+                                alt={section.title}
+                            />
+                            <div data-popper-arrow />
+                        </div>
+                    )}
+                </li>
+            ))}
         </ul>
     </div>
     <div id="tabContents">
-        {
-            sections.map((section) => (
+        {sections.map((section) => (
+            <div
+                class="hidden relative p-4 shadow-sm rounded-lg rounded-t-none bg-gray-50 dark:bg-gray-800"
+                id={section.id}
+                role="tabpanel"
+                aria-labelledby={tabId(section)}
+            >
+                {section.content?.map((content) => (
+                    <Content content={content} />
+                ))}
                 <div
-                    class="hidden relative p-4 shadow-sm rounded-lg rounded-t-none bg-gray-50 dark:bg-gray-800"
-                    id={section.id}
-                    role="tabpanel"
-                    aria-labelledby={tabId(section)}
+                    class="max-w-screen-lg prose prose-table:w-full hover:prose-tr:bg-slate-100"
+                    data-accordion="collapse"
+                    data-active-classes="bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-white"
+                    data-inactive-classes="text-gray-500 dark:text-gray-400"
                 >
-                    {section.content?.map((content) => (
-                        <Content content={content} />
-                    ))}
-                    <div
-                        class="max-w-screen-lg prose prose-table:w-full hover:prose-tr:bg-slate-100"
-                        data-accordion="collapse"
-                        data-active-classes="bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-white"
-                        data-inactive-classes="text-gray-500 dark:text-gray-400"
-                    >
-                        {section.sections
-                            ?.filter(({ only = 'web' }) => only === 'web')
-                            .map((subSection, index, subSections) => (
-                                <Section
-                                    {...subSection}
-                                    isFirst={index === 0}
-                                    isLast={index === subSections.length - 1}
-                                    parentTitles={[section.title]}
-                                />
-                            ))}
-                    </div>
+                    {section.sections
+                        ?.filter(({ only = 'web' }) => only === 'web')
+                        .map((subSection, index, subSections) => (
+                            <Section
+                                {...subSection}
+                                isFirst={index === 0}
+                                isLast={index === subSections.length - 1}
+                                parentTitles={[section.title]}
+                            />
+                        ))}
                 </div>
-            ))
-        }
+            </div>
+        ))}
     </div>
 </Layout>
 

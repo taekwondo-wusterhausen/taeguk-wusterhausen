@@ -44,18 +44,16 @@ const allEvents = events.map(([date, name, location]) => ({
 ---
 
 <Layout title="Startseite" prose={false}>
-    {
-        (await newsHtml()).trim().length > 0 ? (
-            <div class="mx-auto w-full lg:w-3/4 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:gap-8">
-                <NewsCard>
-                    <News />
-                </NewsCard>
-                <EventsCard events={allEvents} />
-            </div>
-        ) : (
+    {(await newsHtml()).trim().length > 0 ? (
+        <div class="mx-auto w-full lg:w-3/4 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:gap-8">
+            <NewsCard>
+                <News />
+            </NewsCard>
             <EventsCard events={allEvents} />
-        )
-    }
+        </div>
+    ) : (
+        <EventsCard events={allEvents} />
+    )}
     <div id="mainContainer" class="flex justify-between mt-8">
         <div class="flex-none hidden md:block w-16 md:w-auto">
             <Image
@@ -75,21 +73,19 @@ const allEvents = events.map(([date, name, location]) => ({
             instagramUrl="https://www.instagram.com/tvbb.info"
         />
 
-        <article
-            class="flex-auto px-10 text-center prose md:text-base lg:text-lg"
-        >
+        <article class="flex-auto px-10 text-center prose md:text-base lg:text-lg">
             <p class="not-prose mb-4">
                 <WavingFlag class="inline w-20" />
             </p>
             <p>
-                Willkommen auf den Seiten des Brandenburger Taekwondo-Vereins <Taeguk
-                /> Wusterhausen&#8239;/&#8239;Dosse.
+                Willkommen auf den Seiten des Brandenburger Taekwondo-Vereins{' '}
+                <Taeguk /> Wusterhausen&#8239;/&#8239;Dosse.
             </p>
             <p>
                 Hier erhaltet ihr Informationen über die olympische koreanische
                 Kampfsportart Taekwondo und die Aktivitäten unseres Vereins.
-                Viel Spaß beim Besuch unserer Internetpräsenz wünscht der <Taeguk
-                />
+                Viel Spaß beim Besuch unserer Internetpräsenz wünscht der{' '}
+                <Taeguk />
                 Wusterhausen
             </p>
             <p class="not-prose mt-8">
