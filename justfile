@@ -10,6 +10,7 @@ install:
     HOMEBREW_NO_INSTALL_UPGRADE=1 brew install just node oven-sh/bun/bun typst librsvg imagemagick uv
     bun install --frozen-lockfile
     git config blame.ignoreRevsFile .git-blame-ignore-revs
+    git config core.hooksPath .githooks
     just check-tools
 
 # Minimum versions of the Homebrew tools; Node and Bun are defined in package.json
