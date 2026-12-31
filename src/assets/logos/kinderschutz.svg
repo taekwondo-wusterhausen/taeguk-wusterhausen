@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 256" stroke-linecap="round" stroke-linejoin="round">
+  <title>Kinder- und Jugendschutz</title>
+
+  <!-- Every group can be moved or scaled on its own: add or change its transform="translate(x y) scale(s)". -->
+
+  <g id="shield">
+    <path id="shield-background" fill="#fff" d="M120 6C141.2 18.0 169.6 28.0 223.8 30.0C228.6 62.0 229.7 92.0 223.8 126.0C215.6 174.0 188.4 220.0 120.0 250.0C51.6 220.0 24.4 174.0 16.2 126.0C10.3 92.0 11.4 62.0 16.2 30.0C70.4 28.0 98.8 18.0 120.0 6.0Z"/>
+    <!-- left side of the shield, ends in the knife hand (sonnal) below the child -->
+    <g id="arm-lower">
+      <path fill="#127DC3" stroke="#000" stroke-width="3.5" d="M140.2 15.6C132.6 12.6 126.0 9.4 120.0 6.0C98.8 18.0 70.4 28.0 16.2 30.0C11.4 62.0 10.3 92.0 16.2 126.0C23.1 166.6 43.6 205.8 91.2 235.0C106.0 228.5 120.2 222.6 133.8 214.5C142.7 209.1 151.0 203.2 158.7 196.2C163.1 192.1 168.2 187.2 169.2 182.9C169.9 178.6 164.8 176.6 162.2 180.3C159.2 184.1 156.6 186.8 153.8 189.3C149.6 193.1 145.6 194.8 141.0 193.4L133.9 192.7C129.2 194.7 125.0 197.4 121.8 201.5C120.5 203.0 118.7 205.3 116.2 206.6C112.1 208.7 107.9 210.7 103.6 212.6C99.5 214.5 92.4 214.0 88.8 211.4C58.1 188.7 40.7 160.3 34.2 122.9C29.8 97.4 29.5 73.1 32.3 47.5C52.7 46.0 72.6 43.2 91.9 37.6C99.3 35.4 106.6 32.8 113.6 29.7C123.0 25.5 131.4 20.6 140.3 15.5Z"/>
+      <path id="thumb-lower" fill="#127DC3" stroke="#000" stroke-width="3.5" d="M121.8 201.5C125.0 197.4 129.2 194.7 133.9 192.7L137.6 188.8C141.0 185.3 146.2 189.6 143.3 193.2L140.1 197.4C139.0 199.0 137.8 200.1 136.4 201.1L127.6 206.8"/>
+      <path id="thumbnail-lower" fill="none" stroke="#fff" stroke-width="1.9" d="M139.7 192.4L141.0 190.9"/>
+    </g>
+    <!-- right side of the shield, ends in the knife hand above the child -->
+    <g id="arm-upper">
+      <path fill="#127DC3" stroke="#000" stroke-width="3.5" d="M98.6 239.4C105.3 243.1 112.4 246.7 120.0 250.0C188.4 220.0 215.6 174.0 223.8 126.0C229.7 92.0 228.6 62.0 223.8 30.0C190.6 28.8 167.1 24.5 149.0 18.7C133.8 27.3 121.6 34.5 106.2 40.2C100.5 42.2 95.7 43.5 91.4 45.1C86.9 47.0 88.7 53.9 94.0 52.4C99.0 50.8 103.9 49.1 107.9 48.1C114.0 46.2 118.8 45.5 123.3 47.8L130.7 50.2C135.7 49.1 140.3 47.2 144.3 43.8C147.1 41.4 150.5 38.4 156.3 39.8C173.1 44.0 190.2 46.2 207.4 47.4C210.5 73.1 210.2 97.4 205.8 122.9C201.7 146.4 193.2 167.0 178.2 185.8C169.6 196.4 160.0 205.2 148.8 213.1C132.6 224.5 116.9 231.4 98.9 239.3Z"/>
+      <path id="thumb-upper" fill="#127DC3" stroke="#000" stroke-width="3.5" d="M144.3 43.8C140.3 47.2 135.7 49.1 130.7 50.2L125.8 52.5C121.4 54.9 117.8 49.3 121.6 46.8L125.6 43.9C126.9 43.0 128.3 42.1 129.9 41.5L139.6 37.5"/>
+      <path id="thumbnail-upper" fill="none" stroke="#fff" stroke-width="1.9" d="M124.7 48.7L123.1 49.8"/>
+    </g>
+  </g>
+
+  <!-- translate = position, scale = size of the whole child -->
+  <g id="child" transform="translate(40 32.8) scale(.74)" fill="#dc2626" stroke="#fff" stroke-width="4">
+    <g id="arm-back">
+      <path d="M70 103c-13 6-23 16-27 28-1 6 3 10 8 12l15 6 7-14-9-5 14-9z"/>
+      <path id="fist-back" d="M64 135c7-5 17-1 18 7s-7 14-14 11c-8-2-10-13-4-18z"/>
+    </g>
+    <g id="leg-standing">
+      <path id="foot-standing" d="M86 200c-3 8-14 9-16 16-1 5 3 6 8 6l30-1c6 0 7-5 6-10l-2-12z"/>
+      <path d="M95 148c-3 19-9 36-16 52 11 6 25 7 38 5 1-15 5-29 12-41z"/>
+    </g>
+    <g id="leg-kicking">
+      <path id="foot-kicking" transform="translate(-14 12)" d="M170 86c5-6 6-13 4-21-1-8 7-12 12-6 7 8 13 16 17 24 3 7-3 12-9 10-5-1-8 1-12 6z"/>
+      <path d="M104 132c18-10 33-24 47-42 9 6 17 14 23 25-12 20-27 37-46 52z"/>
+    </g>
+    <g id="jacket">
+      <path d="M69 108c9-10 21-17 36-19 5 14 11 27 19 39 6 5 11 10 15 17-12 11-27 18-44 21 0-7 0-13-2-19-7-13-15-26-24-39z"/>
+      <path id="lapels" fill="none" d="M77 101c9 6 17 14 22 24M101 92c1 12 0 22-2 33l6 11"/>
+    </g>
+    <g id="belt" fill="#000" stroke-width="2">
+      <path id="belt-band" d="M90 140c12-2 24-8 33-17l7 10c-9 9-22 16-35 18z"/>
+      <!-- two stiff ends of equal length -->
+      <path id="belt-end-left" d="M102 141L111 147C107 156 101 165 94 173L85.5 167C92 159 98 150 102 141Z"/>
+      <path id="belt-end-right" d="M110 146L119 140.5C125 149 129 159 131 169.5L121 172C119.5 163 116 154 110 146Z"/>
+      <!-- flat knot: one strap folded diagonally over the other -->
+      <g id="belt-knot" transform="translate(111 138.5) rotate(-26)">
+        <path d="M-9.5-7L6-8.5L12-1L7.5 7.5L-7 8.5L-12.5 1Z"/>
+        <path fill="none" stroke-width="2" d="M-8.5-6.5C-3-4.5 3 1 6.5 7"/>
+      </g>
+    </g>
+    <g id="head">
+      <path id="face" d="M51 70c-1-19 11-32 29-32 17 0 29 12 29 29 0 18-12 31-29 31-16 0-28-11-29-28z"/>
+      <path id="hair" stroke-width="3" d="M54 91c-6 2-12 1-16-3 5-1 8-3 9-6-5 0-9-3-11-7 5 0 8-1 10-4 0-23 13-39 34-39 20 0 33 13 34 32 0 4 0 7-1 10-6-1-10-3-13-7-3 4-7 6-12 7-2-2-3-4-4-6-4 6-9 9-15 11 1 8-3 15-9 20z"/>
+      <g id="eyes" fill="#000" stroke="none"><circle cx="82" cy="77" r="4.2"/><circle cx="98" cy="75" r="4.2"/></g>
+      <path id="mouth" fill="none" d="M84 87c4 4 10 3 14-1"/>
+    </g>
+    <g id="arm-front" transform="translate(-4 1)">
+      <path d="M103 91c10 0 19 3 26 8l5-13 14 5c-1 12-6 23-15 27-10 1-19-3-27-9z"/>
+      <path id="fist-front" d="M133 74c7-5 18-1 18 8s-8 13-15 10-10-13-3-18z"/>
+    </g>
+  </g>
+</svg>
