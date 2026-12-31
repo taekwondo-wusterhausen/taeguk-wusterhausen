@@ -76,7 +76,7 @@ export function ResultLink({
 export function NoResults() {
     return (
         <div className="px-4 py-2 text-center text-gray-500 border-gray-200 dark:bg-gray-800 dark:border-gray-600">
-            Gib einen Suchbegegriff ein und drücke Enter.
+            Gib einen Suchbegriff ein und drücke Enter.
         </div>
     )
 }
