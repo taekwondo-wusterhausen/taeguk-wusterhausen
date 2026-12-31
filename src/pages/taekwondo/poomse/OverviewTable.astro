@@ -27,17 +27,15 @@ const data = rawData as Data
         </tr>
     </thead>
     <tbody>
-        {
-            data.forms.map(({ name, symbol, description, techniques }) => (
-                <tr>
-                    <td>
-                        <img src={symbol} alt="" />
-                    </td>
-                    <td class="whitespace-nowrap">{name}</td>
-                    <td>{description}</td>
-                    <td>{techniques}</td>
-                </tr>
-            ))
-        }
+        {data.forms.map(({ name, symbol, description, techniques }) => (
+            <tr>
+                <td>
+                    <img src={symbol} alt="" />
+                </td>
+                <td class="whitespace-nowrap">{name}</td>
+                <td>{description}</td>
+                <td>{techniques}</td>
+            </tr>
+        ))}
     </tbody>
 </table>

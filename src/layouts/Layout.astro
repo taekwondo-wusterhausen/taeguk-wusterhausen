@@ -41,7 +41,7 @@ const {
 } = Astro.props
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
     <head>
         <meta charset="UTF-8" />
@@ -80,57 +80,57 @@ const {
         <title>{title || frontmatter.title}</title>
     </head>
     <body class="antialiased mt-20">
-        {
-            bgImage && (
-                <div
-                    class="fixed w-full h-full bg-center bg-no-repeat opacity-70 -z-10"
-                    style={`background-image: ${bgImageSet}; background-size: 420px auto`}
-                />
-            )
-        }
+        {bgImage && (
+            <div
+                class="fixed w-full h-full bg-center bg-no-repeat opacity-70 -z-10"
+                style={`background-image: ${bgImageSet}; background-size: 420px auto`}
+            />
+        )}
         <Menu />
         <main class="container md:mx-auto py-4">
-            {
-                prose ? (
-                    <article
-                        class:list={[
-                            'prose max-w-none md:prose-base lg:prose-lg dark:prose-invert prose-p:text-justify',
-                            className || frontmatter.class,
-                        ]}
-                    >
-                        <slot />
-                    </article>
-                ) : (
+            {prose ? (
+                <article
+                    class:list={[
+                        'prose max-w-none md:prose-base lg:prose-lg dark:prose-invert prose-p:text-justify',
+                        className || frontmatter.class,
+                    ]}
+                >
                     <slot />
-                )
-            }
+                </article>
+            ) : (
+                <slot />
+            )}
         </main>
 
         <footer class="bg-blue-500 dark:bg-blue-600 mt-32">
             <div class="w-full">
-                <div
-                    class="grid grid-cols-2 gap-12 px-6 md:px-12 lg:px-24 py-6 lg:py-8 md:grid-cols-3 text-sm text-white"
-                >
+                <div class="grid grid-cols-2 gap-12 px-6 md:px-12 lg:px-24 py-6 lg:py-8 md:grid-cols-3 text-sm text-white">
                     <div>
                         <h2 class="mb-6 text-sm font-bold uppercase">Verein</h2>
                         <ul class="font-medium">
                             <li class="mb-4">
                                 <a
                                     href={`${BASE_URL}training`}
-                                    class="hover:underline">Training</a
+                                    class="hover:underline"
                                 >
+                                    Training
+                                </a>
                             </li>
                             <li class="mb-4">
                                 <a
                                     href={`${BASE_URL}club/dates`}
-                                    class="hover:underline">Termine</a
+                                    class="hover:underline"
                                 >
+                                    Termine
+                                </a>
                             </li>
                             <li>
                                 <a
                                     href={`${BASE_URL}club/stapler`}
-                                    class="hover:underline">Vereinshefter</a
+                                    class="hover:underline"
                                 >
+                                    Vereinshefter
+                                </a>
                             </li>
                         </ul>
                     </div>
@@ -143,22 +143,28 @@ const {
                                 <a
                                     href={`${BASE_URL}pdfs/join/kids.pdf`}
                                     download="Antragsformular für Kinder.pdf"
-                                    class="hover:underline">Antrag Kinder</a
+                                    class="hover:underline"
                                 >
+                                    Antrag Kinder
+                                </a>
                             </li>
                             <li class="mb-4">
                                 <a
                                     href={`${BASE_URL}pdfs/join/adults.pdf`}
                                     download="Antragsformular für Erwachsene.pdf"
-                                    class="hover:underline">Antrag Erwachsene</a
+                                    class="hover:underline"
                                 >
+                                    Antrag Erwachsene
+                                </a>
                             </li>
                             <li>
                                 <a
                                     href={`${BASE_URL}pdfs/satzung.pdf`}
                                     download="Satzung.pdf"
-                                    class="hover:underline">Satzung</a
+                                    class="hover:underline"
                                 >
+                                    Satzung
+                                </a>
                             </li>
                         </ul>
                     </div>
@@ -170,14 +176,18 @@ const {
                             <li class="mb-4">
                                 <a
                                     href={`${BASE_URL}club/imprint`}
-                                    class="hover:underline">Impressum</a
+                                    class="hover:underline"
                                 >
+                                    Impressum
+                                </a>
                             </li>
                             <li>
                                 <a
                                     href={`${BASE_URL}club/privacy`}
-                                    class="hover:underline">Datenschutz</a
+                                    class="hover:underline"
                                 >
+                                    Datenschutz
+                                </a>
                             </li>
                         </ul>
                     </div>
@@ -203,22 +213,23 @@ const {
                         führen.
                     </p>
                 </div>
-                <div
-                    class="grid grid-cols-2 gap-12 px-6 md:px-12 lg:px-24 py-4 lg:py-6 md:grid-cols-3 text-sm bg-white dark:bg-gray-300 text-blue-500"
-                >
+                <div class="grid grid-cols-2 gap-12 px-6 md:px-12 lg:px-24 py-4 lg:py-6 md:grid-cols-3 text-sm bg-white dark:bg-gray-300 text-blue-500">
                     <span>
                         <a href="https://taekwondo-wusterhausen.de">
                             © <Taeguk />
                         </a>
                     </span>
-                    <span class="hidden md:inline">{new Date().getFullYear()}</span>
+                    <span class="hidden md:inline">
+                        {new Date().getFullYear()}
+                    </span>
                     <span>
                         <a href={`${BASE_URL}sitemap`}>Sitemap</a>
                     </span>
                 </div>
             </div>
         </footer>
-        <init-flowbite data-should-init={initFlowbite ? 'true' : 'false'}
+        <init-flowbite
+            data-should-init={initFlowbite ? 'true' : 'false'}
         ></init-flowbite>
     </body>
 </html>
@@ -257,8 +268,15 @@ const {
         hyphens: auto;
     }
     code {
-        font-family: Menlo, Monaco, Lucida Console, Liberation Mono,
-            DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+        font-family:
+            Menlo,
+            Monaco,
+            Lucida Console,
+            Liberation Mono,
+            DejaVu Sans Mono,
+            Bitstream Vera Sans Mono,
+            Courier New,
+            monospace;
     }
     .prose ol > li > ol {
         list-style-type: upper-roman;

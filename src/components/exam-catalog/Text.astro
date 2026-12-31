@@ -12,21 +12,19 @@ const {
 } = Astro.props
 ---
 
-{
-    bold ? (
-        <strong>
-            <Astro.self italic={italic} underline={underline} text={text} />
-        </strong>
-    ) : italic ? (
-        <em>
-            <Astro.self underline={underline} text={text} />
-        </em>
-    ) : underline ? (
-        <span class="underline">
-            <Astro.self text={text} />
-        </span>
-    ) : (
-        text
-    )
-}
+{bold ? (
+    <strong>
+        <Astro.self italic={italic} underline={underline} text={text} />
+    </strong>
+) : italic ? (
+    <em>
+        <Astro.self underline={underline} text={text} />
+    </em>
+) : underline ? (
+    <span class="underline">
+        <Astro.self text={text} />
+    </span>
+) : (
+    text
+)}
 {linebreak && <br />}

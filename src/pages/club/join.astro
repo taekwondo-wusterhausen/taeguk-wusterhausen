@@ -32,13 +32,13 @@ import RefLink from '@components/links/RefLink.astro'
         </span>
     </div>
     <div class="not-prose">
-        <div
-            class="grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-6"
-        >
+        <div class="grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-6">
             <Card heading="Kinder">
-                Antragsformular für Kinder<br />
-                <span class="text-sm italic">(bis einschließlich 15 Jahre)</span
-                >
+                Antragsformular für Kinder
+                <br />
+                <span class="text-sm italic">
+                    (bis einschließlich 15 Jahre)
+                </span>
                 <br />
                 16&nbsp;&euro; pro Monat
                 <br />
@@ -49,7 +49,8 @@ import RefLink from '@components/links/RefLink.astro'
                 />
             </Card>
             <Card heading="Erwachsene">
-                Antragsformular für Erwachsene<br />
+                Antragsformular für Erwachsene
+                <br />
                 <span class="text-sm italic">(ab 16 Jahre)</span>
                 <br />
                 19&nbsp;&euro; pro Monat
@@ -63,9 +64,7 @@ import RefLink from '@components/links/RefLink.astro'
         </div>
     </div>
     <p>
-        Bei Fragen kannst du uns gern <RefLink
-            href="club/imprint"
-            text="kontaktieren"
-        />
+        Bei Fragen kannst du uns gern{' '}
+        <RefLink href="club/imprint" text="kontaktieren" />
     </p>
 </Layout>

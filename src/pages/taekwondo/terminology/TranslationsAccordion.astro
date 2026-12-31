@@ -15,15 +15,13 @@ const tables = Object.values(
     class="max-w-screen-lg prose prose-table:w-full hover:prose-tr:bg-slate-100"
     data-accordion="collapse"
 >
-    {
-        tables.map((table, index) => (
-            <AccordionItem
-                title={table.frontmatter.title}
-                isFirst={index === 0}
-                isLast={index === tables.length - 1}
-            >
-                <table.Content />
-            </AccordionItem>
-        ))
-    }
+    {tables.map((table, index) => (
+        <AccordionItem
+            title={table.frontmatter.title}
+            isFirst={index === 0}
+            isLast={index === tables.length - 1}
+        >
+            <table.Content />
+        </AccordionItem>
+    ))}
 </div>
