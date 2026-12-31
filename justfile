@@ -11,14 +11,16 @@ install:
     bun install --frozen-lockfile
     git config blame.ignoreRevsFile .git-blame-ignore-revs
     git config core.hooksPath .githooks
-    just check-tools
 
 # Minimum versions of the Homebrew tools; Node and Bun are defined in package.json
-check-tools:
+check-tools: install
     #!/usr/bin/env bash
     failed=0
+    # Reads the "<command> <minimum version>" lines between the EOF markers below
     while read -r cmd min; do
+        # First version number in the output, empty if the command is missing
         version=$("$cmd" --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)
+        # Fails unless both are in ascending order, i.e. minimum <= installed
         if ! printf '%s\n' "$min" "$version" | sort -VC; then
             echo "$cmd: expected >= $min, found ${version:-none} (update with brew upgrade)"
             failed=1
